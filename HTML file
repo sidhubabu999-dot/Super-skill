@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b57">
+<title>Super Skill | Find Book Work Grow</title>
+
+<style>
+:root {
+  --blue: #1769e0;
+  --navy: #102b57;
+  --orange: #ff8a26;
+  --bg: #f4f7fc;
+  --text: #17243b;
+  --muted: #68758b;
+  --border: #e3eaf4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.container { max-width: 1100px; margin: auto; padding: 0 16px; }
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: bold;
+}
+.logo { width: 48px; height: 48px; }
+.brand small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+.btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 16px;
+  font-weight: bold;
+}
+.primary { background: var(--blue); color: white; }
+.secondary { background: white; border: 1px solid var(--border); color: var(--navy); }
+.hero {
+  padding: 45px 0;
+  background: linear-gradient(120deg,#eaf2ff,#fff7ee);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 25px;
+  align-items: center;
+}
+.tag { color: var(--blue); font-weight: bold; }
+h1 { font-size: clamp(32px,5vw,52px); line-height: 1.1; }
+h1 span { color: var(--orange); }
+p { color: var(--muted); line-height: 1.6; }
+.search {
+  display: flex;
+  gap: 8px;
+  background: white;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 10px;
+}
+.hero-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 25px;
+  text-align: center;
+}
+.hero-card .emoji { font-size: 65px; }
+section { padding: 30px 0; }
+.heading { margin-bottom: 18px; }
+.heading h2 { margin-bottom: 5px; }
+.categories { display: flex; flex-wrap: wrap; gap: 9px; }
+.category {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 10px 14px;
+  font-weight: bold;
+}
+.category.active {
+  background: #eaf2ff;
+  color: var(--blue);
+  border-color: #b8d0fa;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+.worker {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 17px;
+}
+.worker-top { display: flex; gap: 12px; align-items: center; }
+.avatar {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  background: #eaf2ff;
+  border-radius: 14px;
+  font-size: 26px;
+}
+.worker h3 { margin: 0 0 5px; }
+.small { font-size: 13px; color: var(--muted); }
+.rating { color: #c47a00; margin: 13px 0; font-weight: bold; }
+.worker-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.price { font-weight: bold; color: var(--navy); }
+.banner {
+  background: var(--navy);
+  color: white;
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.banner p { color: #d4e0f4; }
+footer {
+  background: white;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #08152dcc;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+.modal.show { display: flex; }
+.modal-box {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  width: min(550px,100%);
+  max-height: 90vh;
+  overflow: auto;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: bold; }
+.field input, .field select {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 100%;
+}
+.full { grid-column: 1/-1; }
+.note { font-size: 12px; color: var(--muted); }
+.close { float: right; border: 0; padding: 8px; }
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  z-index: 30;
+  width: max-content;
+  max-width: 90%;
+}
+@media(max-width:750px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .banner { flex-direction: column; align-items: flex-start; }
+  .nav { min-height: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <!-- Super Skill Logo -->
+      <svg class="logo" viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="18" fill="#eef4ff"/>
+        <path d="M43 16H27C10 16 10 40 27 40H38C47 40 47 52 38 52H17"
+          fill="none" stroke="#1769e0" stroke-width="8"
+          stroke-linecap="round"/>
+        <path d="M45 15L53 23L45 31"
+          fill="none" stroke="#ff8a26" stroke-width="6"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        Super Skill
+        <small>FIND • BOOK • WORK • GROW</small>
+      </div>
+    </div>
+    <div>
+      <button class="btn secondary" onclick="openForm('worker')">Worker बनें</button>
+      <button class="btn primary" onclick="openForm('customer')">Join</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="tag">YOUR LOCAL SKILL NETWORK</div>
+        <h1>काम के लिए सही <span>Skill</span>, आपके पास।</h1>
+        <p>
+          अपने आसपास skilled workers खोजें या अपनी skill से नए काम पाएँ।
+        </p>
+        <div class="search">
+          <input id="searchInput" placeholder="Service खोजें जैसे plumber">
+          <button class="btn primary" onclick="searchWorkers()">Search</button>
+        </div>
+        <p class="note">Nearby search के लिए आगे location service connect करनी होगी।</p>
+      </div>
+      <div class="hero-card">
+        <div class="emoji">🛠️🤝</div>
+        <h2>Skills connect people</h2>
+        <p>Find a worker • Book a service • Grow your work</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="heading">
+        <h2>Services खोजें</h2>
+        <p>अपनी जरूरत की category चुनें</p>
+      </div>
+      <div class="categories" id="categories"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="heading">
+        <h2 id="workerTitle">Nearby skilled workers</h2>
+        <p>ये demo profiles हैं। Live worker listing के लिए database connect करना होगा।</p>
+      </div>
+      <div class="cards" id="workerCards"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="banner">
+        <div>
+          <h2>अपनी Skill से काम पाएं</h2>
+          <p>Worker profile बनाएं और customers से जुड़ें।</p>
+        </div>
+        <button class="btn" style="background:#ff8a26;color:white"
+          onclick="openForm('worker')">Worker Registration</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Super Skill</strong><br>
+    Find • Book • Work • Grow<br><br>
+    About · Safety · Privacy · Contact
+    <br>© <span id="year"></span> Super Skill
+  </div>
+</footer>
+
+<!-- Registration Popup -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeForm()">✕</button>
+    <h2 id="formTitle">Registration</h2>
+
+    <form id="registrationForm" onsubmit="submitForm(event)">
+      <div class="form-grid">
+        <div class="field">
+          <label>पूरा नाम *</label>
+          <input name="name" required placeholder="आपका नाम">
+        </div>
+
+        <div class="field">
+          <label>Email *</label>
+          <input name="email" type="email" required placeholder="Email">
+        </div>
+
+        <div class="field">
+          <label>Mobile number *</label>
+          <input name="phone" type="tel" required
+            pattern="[0-9+() -]{10,}" placeholder="Mobile number">
+        </div>
+
+        <div class="field">
+          <label>Age *</label>
+          <input name="age" type="number" min="18" required placeholder="18+">
+        </div>
+
+        <div class="field">
+          <label>State / UT *</label>
+          <select name="state" required>
+            <option value="">State चुनें</option>
+            <option>Bihar</option>
+            <option>Delhi</option>
+            <option>Uttar Pradesh</option>
+            <option>Jharkhand</option>
+            <option>Maharashtra</option>
+            <option>Other State / UT</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>District *</label>
+          <input name="district" required placeholder="District">
+        </div>
+
+        <div class="field">
+          <label>City / Village *</label>
+          <input name="city" required placeholder="City / Village">
+        </div>
+
+        <div class="field">
+          <label>PIN code *</label>
+          <input name="pin" required pattern="[0-9]{6}"
+            inputmode="numeric" placeholder="6 digit PIN">
+        </div>
+
+        <div class="field full" id="skillField" style="display:none">
+          <label>Your skills</label>
+          <input name="skills" placeholder="Electrician, AC Repair etc.">
+        </div>
+
+        <div class="field full">
+          <label>
+            <input type="checkbox" required style="width:auto">
+            मेरी उम्र 18 वर्ष या उससे अधिक है।
+          </label>
+        </div>
+      </div>
+
+      <p class="note">
+        यह अभी frontend form है। इसमें भरी जानकारी अभी server/database में save नहीं होती।
+      </p>
+      <button class="btn primary" type="submit" style="width:100%">
+        Continue
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const categories = [
+  "All Services",
+  "Electrician",
+  "Plumber",
+  "Housekeeping",
+  "Home Cook",
+  "AC Repair",
+  "Mobile Repair",
+  "Computer Repair",
+  "Fridge Repair",
+  "Washing Machine Repair",
+  "Home Appliance Repair",
+  "Gardener",
+  "Furniture Repair",
+  "Pest Control",
+  "Car Wash",
+  "Packers and Movers",
+  "Car Repairing",
+  "Bike Repairing"
+];
+
+const workers = [
+  {
+    name:"Amit Kumar",
+    skill:"Electrician",
+    icon:"⚡",
+    experience:"5 years",
+    rating:"4.8",
+    reviews:34,
+    price:"₹299 onwards"
+  },
+  {
+    name:"Ravi Sharma",
+    skill:"Plumber",
+    icon:"🔧",
+    experience:"7 years",
+    rating:"4.7",
+    reviews:28,
+    price:"₹249 onwards"
+  },
+  {
+    name:"Sana Khan",
+    skill:"AC Repair",
+    icon:"❄️",
+    experience:"4 years",
+    rating:"4.9",
+    reviews:19,
+    price:"₹399 onwards"
+  },
+  {
+    name:"Deepak",
+    skill:"Mobile Repair",
+    icon:"📱",
+    experience:"3 years",
+    rating:"4.6",
+    reviews:21,
+    price:"₹199 onwards"
+  },
+  {
+    name:"Pooja Devi",
+    skill:"Home Cook",
+    icon:"🍲",
+    experience:"6 years",
+    rating:"4.8",
+    reviews:16,
+    price:"₹350 onwards"
+  },
+  {
+    name:"Manoj",
+    skill:"Bike Repairing",
+    icon:"🏍️",
+    experience:"8 years",
+    rating:"4.7",
+    reviews:42,
+    price:"₹299 onwards"
+  }
+];
+
+let selectedCategory = "All Services";
+let isWorkerForm = false;
+
+const categoryBox = document.getElementById("categories");
+
+categories.forEach(category => {
+  const button = document.createElement("button");
+  button.className = "category" +
+    (category === selectedCategory ? " active" : "");
+  button.textContent = category;
+
+  button.onclick = () => {
+    selectedCategory = category;
+
+    document.querySelectorAll(".category").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderWorkers();
+  };
+
+  categoryBox.appendChild(button);
+});
+
+function renderWorkers(query = "") {
+  const list = workers.filter(worker => {
+    const categoryMatch =
+      selectedCategory === "All Services" ||
+      worker.skill === selectedCategory;
+
+    const queryMatch =
+      !query ||
+      (worker.skill + " " + worker.name)
+        .toLowerCase()
+        .includes(query.toLowerCase());
+
+    return categoryMatch && queryMatch;
+  });
+
+  const cards = document.getElementById("workerCards");
+
+  document.getElementById("workerTitle").textContent =
+    selectedCategory === "All Services"
+      ? "Nearby skilled workers"
+      : selectedCategory + " workers";
+
+  if (!list.length) {
+    cards.innerHTML = "<p>इस category में अभी demo worker नहीं है।</p>";
+    return;
+  }
+
+  cards.innerHTML = list.map(worker => `
+    <article class="worker">
+      <div class="worker-top">
+        <div class="avatar">${worker.icon}</div>
+        <div>
+          <h3>${worker.name}</h3>
+          <div class="small">${worker.skill} · ${worker.experience}</div>
+        </div>
+      </div>
+
+      <div class="rating">
+        ★ ${worker.rating}
+        <span class="small">(${worker.reviews} reviews)</span>
+      </div>
+
+      <div class="small">📍 Local area · Demo profile</div>
+
+      <div class="worker-bottom">
+        <span class="price">${worker.price}</span>
+        <button class="btn primary"
+          onclick="requestBooking('${worker.name}')">
+          Request
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function searchWorkers() {
+  selectedCategory = "All Services";
+  document.querySelectorAll(".category").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.textContent === selectedCategory
+    );
+  });
+
+  const query = document.getElementById("searchInput").value.trim();
+  renderWorkers(query);
+}
+
+function openForm(type) {
+  isWorkerForm = type === "worker";
+
+  document.getElementById("formTitle").textContent =
+    isWorkerForm ? "Worker Registration" : "Customer Registration";
+
+  document.getElementById("skillField").style.display =
+    isWorkerForm ? "flex" : "none";
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function closeForm() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+function submitForm(event) {
+  event.preventDefault();
+
+  const formData = new FormData(event.target);
+  const age = Number(formData.get("age"));
+
+  if (age < 18) {
+    showToast("Registration के लिए उम्र 18 वर्ष या अधिक होनी चाहिए।");
+    return;
+  }
+
+  showToast(
+    "Form तैयार है। Real registration के लिए backend connect करना होगा।"
+  );
+
+  closeForm();
+}
+
+function requestBooking(workerName) {
+  showToast(
+    workerName + " की booking अभी demo है। Backend जोड़ने पर request भेजी जाएगी।"
+  );
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  setTimeout(() => {
+    toast.style.display = "none";
+  }, 3500);
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderWorkers();
+</script>
+
+</body>
+</html>
